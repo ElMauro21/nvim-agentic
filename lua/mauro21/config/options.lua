@@ -19,7 +19,7 @@ vim.o.wrap = false
 vim.o.scrolloff = 10
 vim.o.sidescrolloff = 8
 vim.o.signcolumn = "yes"
-vim.o.cmdheight = 0
+vim.opt.cmdheight = 0
 vim.o.laststatus = 3
 vim.o.winborder = "rounded"
 vim.o.pumheight = 10
@@ -52,3 +52,34 @@ vim.o.splitright = true
 vim.o.foldmethod = "expr"
 vim.o.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 vim.o.foldlevel = 99
+
+require("vim._core.ui2").enable({
+	msg = {
+		-- Short messages go to the corner popup.
+		target = "msg",
+		targets = {
+			-- Typed commands show their output in the command line.
+			typed_cmd = "cmd",
+			-- Stay in the command line.
+			search_count = "cmd",
+			search_cmd = "cmd",
+			completion = "cmd",
+			wildlist = "cmd",
+			confirm = "cmd",
+			-- Long output goes to the pager.
+			emsg = "pager",
+			echoerr = "pager",
+			lua_error = "pager",
+			rpc_error = "pager",
+			list_cmd = "pager",
+			verbose = "pager",
+			shell_cmd = "pager",
+			shell_out = "pager",
+			shell_err = "pager",
+			shell_ret = "pager",
+			progress = "pager",
+		},
+		msg = { height = 0.3, timeout = 5000 },
+		pager = { height = 0.5 },
+	},
+})
