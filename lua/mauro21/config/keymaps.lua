@@ -1,0 +1,36 @@
+local map = vim.keymap.set
+local opts = { silent = true }
+
+-- Delete copying
+map({ "n", "x" }, "x", '"_x', opts)
+map({ "n", "x" }, "<leader>d", '"_d', opts)
+map({ "n", "x" }, "<leader>c", '"_c', opts)
+map("x", "<leader>p", '"_dP', opts)
+map("n", "dw", '"_daw', opts)
+
+-- Increment and decrement
+map("n", "+", "<C-a>", opts)
+map("n", "-", "<C-x>", opts)
+
+-- Select all
+map("n", "<C-a>", "gg<S-v>G", opts)
+
+-- Tabs
+map("n", "te", "<cmd>tabedit<cr>", opts)
+map("n", "<Tab>", "<cmd>tabnext<cr>", opts)
+map("n", "<S-Tab>", "<cmd>tabprev<cr>", opts)
+
+-- Windows
+map("n", "ss", "<cmd>split<cr>", opts)
+map("n", "sv", "<cmd>vsplit<cr>", opts)
+map("n", "sh", "<C-w>h", opts)
+map("n", "sj", "<C-w>j", opts)
+map("n", "sk", "<C-w>k", opts)
+map("n", "sl", "<C-w>l", opts)
+
+-- Jump list
+map("n", "<C-m>", "<C-i>", opts)
+
+-- Open a line without continuing a comment
+map("n", "<leader>o", "o0<Esc>^Da", opts)
+map("n", "<leader>O", "O0<Esc>^Da", opts)
