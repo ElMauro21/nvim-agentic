@@ -34,3 +34,23 @@ map("n", "<C-m>", "<C-i>", opts)
 -- Open a line without continuing a comment
 map("n", "<leader>o", "o0<Esc>^Da", opts)
 map("n", "<leader>O", "O0<Esc>^Da", opts)
+
+-- Close buffers
+map("n", "<leader>bd", "<cmd>bdelete<cr>", opts)
+
+map("n", "<leader>ba", function()
+	for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+		if
+			vim.api.nvim_buf_is_loaded(buf)
+			and vim.bo[buf].filetype ~= "netrw"
+			and not vim.bo[buf].modified
+		then
+			vim.api.nvim_buf_delete(buf, {})
+		end
+	end
+
+	-- Nothing left to show: land on the file explorer instead of [No Name]
+	if vim.api.nvim_buf_get_name(0) == "" and not vim.bo.modified then
+		vim.cmd.Explore()
+	end
+end, opts)
