@@ -47,3 +47,11 @@ vim.api.nvim_create_autocmd("FileType", {
 
 -- Database
 map("n", "<leader>db", "<cmd>DBUIToggle<cr>", { desc = "Toggle Dadbod UI" })
+
+-- Code
+map("n", "<leader>cR", function()
+	Snacks.rename.rename_file()
+end, { desc = "Rename file" })
+map({ "n", "x" }, "<leader>f", function()
+	require("conform").format({ async = true, lsp_format = "fallback" })
+end, { desc = "Format" })

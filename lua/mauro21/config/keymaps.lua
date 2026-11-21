@@ -60,3 +60,56 @@ map("n", "<leader>ba", function()
 	end
 	explore_if_empty()
 end, opts)
+
+-- LSP
+-- TypeScript jumps to the source definition, everything else to the implementation
+local function goto_implementation()
+	local client = vim.lsp.get_clients({ bufnr = 0, name = "vtsls" })[1]
+	if not client then
+		vim.lsp.buf.implementation()
+		return
+	end
+
+	local params = vim.lsp.util.make_position_params(0, client.offset_encoding)
+	client:exec_cmd({
+		command = "typescript.goToSourceDefinition",
+		arguments = { params.textDocument.uri, params.position },
+	}, { bufnr = 0 }, function(err, result)
+		if err or not result or #result == 0 then
+			vim.notify("No source definition found", vim.log.levels.WARN)
+		elseif #result == 1 then
+			vim.lsp.util.show_document(result[1], client.offset_encoding, { focus = true })
+		else
+			local items = vim.lsp.util.locations_to_items(result, client.offset_encoding)
+			vim.fn.setqflist({}, " ", { title = "Source definitions", items = items })
+			vim.cmd.copen()
+		end
+	end)
+end
+
+vim.api.nvim_create_autocmd("LspAttach", {
+	group = vim.api.nvim_create_augroup("mauro21_lsp_keymaps", { clear = true }),
+	callback = function(args)
+		local function lsp_map(mode, lhs, rhs, desc)
+			vim.keymap.set(mode, lhs, rhs, { buffer = args.buf, silent = true, desc = desc })
+		end
+
+		lsp_map("n", "gd", vim.lsp.buf.definition, "Go to definition")
+		lsp_map("n", "gD", vim.lsp.buf.declaration, "Go to declaration")
+		lsp_map("n", "gy", vim.lsp.buf.type_definition, "Go to type definition")
+		lsp_map("n", "gr", vim.lsp.buf.references, "List references")
+		lsp_map("n", "gI", goto_implementation, "Go to source definition or implementation")
+		lsp_map("n", ";c", vim.lsp.buf.incoming_calls, "Incoming calls")
+		lsp_map("n", "K", vim.lsp.buf.hover, "Hover docs")
+		lsp_map("n", "gK", vim.lsp.buf.signature_help, "Signature help")
+		lsp_map("i", "<C-k>", vim.lsp.buf.signature_help, "Signature help")
+		lsp_map({ "n", "x" }, "<leader>ca", vim.lsp.buf.code_action, "Code actions")
+		lsp_map("n", "<leader>cr", vim.lsp.buf.rename, "Rename symbol")
+	end,
+})
+
+map("n", "<C-j>", function()
+	vim.diagnostic.jump({ count = 1, float = true })
+end, { silent = true, desc = "Next diagnostic" })
+
+map("n", "<leader>cl", "<cmd>checkhealth vim.lsp<cr>", { silent = true, desc = "LSP info" })
