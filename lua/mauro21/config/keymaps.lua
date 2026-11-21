@@ -36,7 +36,21 @@ map("n", "<leader>o", "o0<Esc>^Da", opts)
 map("n", "<leader>O", "O0<Esc>^Da", opts)
 
 -- Close buffers
-map("n", "<leader>bd", "<cmd>bdelete<cr>", opts)
+-- Nothing left to show: land on the file explorer instead of [No Name]
+local function explore_if_empty()
+	if vim.api.nvim_buf_get_name(0) == "" and not vim.bo.modified then
+		vim.cmd.Explore()
+	end
+end
+
+map("n", "<leader>bd", function()
+	local ok, err = pcall(vim.cmd.bdelete)
+	if not ok then
+		vim.notify(err, vim.log.levels.ERROR)
+		return
+	end
+	explore_if_empty()
+end, opts)
 
 map("n", "<leader>ba", function()
 	for _, buf in ipairs(vim.api.nvim_list_bufs()) do
@@ -48,9 +62,5 @@ map("n", "<leader>ba", function()
 			vim.api.nvim_buf_delete(buf, {})
 		end
 	end
-
-	-- Nothing left to show: land on the file explorer instead of [No Name]
-	if vim.api.nvim_buf_get_name(0) == "" and not vim.bo.modified then
-		vim.cmd.Explore()
-	end
+	explore_if_empty()
 end, opts)
