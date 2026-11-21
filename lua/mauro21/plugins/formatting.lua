@@ -1,30 +1,41 @@
-local prettier = { "prettierd" }
+-- First available: oxfmt (only in projects with an oxfmt config), then prettierd, then prettier
+local web = { "oxfmt", "prettierd", "prettier", stop_after_first = true }
 
 require("conform").setup({
 	formatters_by_ft = {
 		python = { "ruff_organize_imports", "ruff_format" },
+		sql = { "sqlfluff" },
+		mysql = { "sqlfluff" },
+		plsql = { "sqlfluff" },
+		javascript = web,
+		typescript = web,
+		javascriptreact = web,
+		typescriptreact = web,
+		vue = web,
+		css = web,
+		html = web,
+		json = web,
+		markdown = web,
+		yaml = web,
 		lua = { "stylua" },
 		sh = { "shfmt" },
 		bash = { "shfmt" },
 		zsh = { "shfmt" },
-		sql = { "sqlfluff" },
-		vue = prettier,
-		typescript = prettier,
-		typescriptreact = prettier,
-		javascript = prettier,
-		javascriptreact = prettier,
-		css = prettier,
-		html = prettier,
-		json = prettier,
-		markdown = prettier,
+		fish = { "fish_indent" },
 	},
 	formatters = {
+		oxfmt = { require_cwd = true },
 		sqlfluff = {
 			args = { "fix", "--dialect=postgres", "-" },
 			require_cwd = false,
 		},
 	},
-	format_on_save = { timeout_ms = 2000, lsp_format = "never" },
+	format_on_save = function(bufnr)
+		if vim.b[bufnr].disable_autoformat then
+			return
+		end
+		return { timeout_ms = 1000, lsp_format = "fallback" }
+	end,
 })
 
 local lint = require("lint")
