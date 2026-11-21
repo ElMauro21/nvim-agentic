@@ -1,10 +1,10 @@
 require("gitsigns").setup()
 
 require("codediff").setup({
+	-- Compact folds crash on Neovim 0.12 ("Invalid buffer id" from the treesitter fold refresh)
 	diff = {
-		compact = true,
-		compact_context_lines = 8,
-		compact_sync_folds = true,
+		compact = false,
+		compact_sync_folds = false,
 	},
 	explorer = {
 		view_mode = "tree",
