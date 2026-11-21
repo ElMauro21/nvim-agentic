@@ -25,6 +25,9 @@ vim.pack.add({
 	"https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim",
 	"https://github.com/stevearc/conform.nvim",
 	"https://github.com/mfussenegger/nvim-lint",
+	"https://github.com/tpope/vim-dadbod",
+	"https://github.com/kristijanhusak/vim-dadbod-ui",
+	"https://github.com/kristijanhusak/vim-dadbod-completion",
 	{ src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
 })
 require("mauro21.plugins.ui")
@@ -32,4 +35,5 @@ require("mauro21.plugins.explorer")
 require("mauro21.plugins.syntax")
 require("mauro21.plugins.lsp")
 require("mauro21.plugins.formatting")
+require("mauro21.plugins.database")
 require("mauro21.plugins.keymaps")

@@ -44,3 +44,6 @@ vim.api.nvim_create_autocmd("FileType", {
 		map("n", "q", actions.close.callback, { buffer = args.buf, desc = "Close oil" })
 	end,
 })
+
+-- Database
+map("n", "<leader>db", "<cmd>DBUIToggle<cr>", { desc = "Toggle Dadbod UI" })
