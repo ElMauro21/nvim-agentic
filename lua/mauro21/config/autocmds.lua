@@ -18,3 +18,14 @@ vim.api.nvim_create_autocmd({ "WinEnter", "BufWinEnter" }, {
 		end
 	end,
 })
+
+vim.api.nvim_create_autocmd("FileType", {
+	group = group,
+	pattern = "python",
+	desc = "Indent with 4 spaces (PEP 8)",
+	callback = function()
+		vim.bo.tabstop = 4
+		vim.bo.shiftwidth = 4
+		vim.bo.softtabstop = 4
+	end,
+})
