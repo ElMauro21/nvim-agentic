@@ -39,7 +39,7 @@ map("n", "<leader>O", "O0<Esc>^Da", opts)
 -- Nothing left to show: land on the file explorer instead of [No Name]
 local function explore_if_empty()
 	if vim.api.nvim_buf_get_name(0) == "" and not vim.bo.modified then
-		vim.cmd.Explore()
+		vim.cmd.Oil()
 	end
 end
 
@@ -54,7 +54,7 @@ end, opts)
 
 map("n", "<leader>ba", function()
 	for _, buf in ipairs(vim.api.nvim_list_bufs()) do
-		if vim.api.nvim_buf_is_loaded(buf) and vim.bo[buf].filetype ~= "netrw" and not vim.bo[buf].modified then
+		if vim.api.nvim_buf_is_loaded(buf) and vim.bo[buf].filetype ~= "oil" and not vim.bo[buf].modified then
 			vim.api.nvim_buf_delete(buf, {})
 		end
 	end

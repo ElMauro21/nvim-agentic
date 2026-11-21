@@ -30,3 +30,17 @@ end, { desc = "Notification history" })
 map("n", ";h", function()
 	Snacks.picker.git_diff()
 end, { desc = "Git hunks" })
+
+-- Explorer
+map("n", "sf", function()
+	require("oil").open_float(nil, { preview = {} })
+end, { desc = "Open oil float" })
+
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "oil",
+	callback = function(args)
+		local actions = require("oil.actions")
+		map("n", "h", actions.parent.callback, { buffer = args.buf, desc = "Parent directory" })
+		map("n", "q", actions.close.callback, { buffer = args.buf, desc = "Close oil" })
+	end,
+})

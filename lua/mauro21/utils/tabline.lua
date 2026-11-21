@@ -24,6 +24,11 @@ local function label(tab)
 
 	if vim.bo[buf].buftype == "terminal" then
 		name = "[Terminal]"
+	elseif vim.bo[buf].filetype == "oil" then
+		name = vim.fn.fnamemodify(require("oil").get_current_dir(buf) or name, ":~"):gsub("(.)/$", "%1")
+		if #name > MAX_LEN then
+			name = "..." .. name:sub(-KEEP_LEN)
+		end
 	elseif name == "" then
 		name = "[No name]"
 	else

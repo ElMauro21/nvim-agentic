@@ -5,6 +5,8 @@ vim.pack.add({
 	"https://github.com/nvim-lualine/lualine.nvim",
 	"https://github.com/b0o/incline.nvim",
 	"https://github.com/folke/snacks.nvim",
+	"https://github.com/stevearc/oil.nvim",
 })
-require("mauro21.plugins.keymaps")
 require("mauro21.plugins.ui")
+require("mauro21.plugins.explorer")
+require("mauro21.plugins.keymaps")
