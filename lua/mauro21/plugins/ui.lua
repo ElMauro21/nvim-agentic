@@ -26,3 +26,65 @@ require("mini.icons").setup()
 MiniIcons.mock_nvim_web_devicons()
 
 Mauro21.tabline.setup()
+
+local root_markers = { ".git", "lua", "package.json", "Makefile", "Cargo.toml", "go.mod", "pyproject.toml" }
+
+local MAX_PATH = 30
+
+local function file_path()
+	local path = vim.api.nvim_buf_get_name(0)
+	if path == "" or vim.bo.buftype ~= "" then
+		return ""
+	end
+
+	local root = vim.fs.root(0, root_markers) or vim.fn.getcwd()
+	local rel = vim.fs.relpath(root, path) or vim.fn.fnamemodify(path, ":~")
+	local parts = vim.split(rel, "/", { plain = true })
+	if #rel > MAX_PATH and #parts > 2 then
+		rel = parts[1] .. "/.../" .. parts[#parts]
+	end
+
+	return MiniIcons.get("file", path) .. " " .. rel
+end
+
+local function recording()
+	local reg = vim.fn.reg_recording()
+	return reg ~= "" and ("recording @" .. reg) or ""
+end
+
+require("lualine").setup({
+	options = {
+		theme = "auto",
+		globalstatus = true,
+		component_separators = "",
+		section_separators = { left = "\u{e0b0}", right = "\u{e0b2}" },
+		refresh = {
+			events = {
+				"WinEnter",
+				"BufEnter",
+				"BufWritePost",
+				"ModeChanged",
+				"CursorMoved",
+				"CursorMovedI",
+				"RecordingEnter",
+				"RecordingLeave",
+			},
+		},
+	},
+	sections = {
+		lualine_a = { "mode" },
+		lualine_b = { "branch" },
+		lualine_c = { file_path },
+		lualine_x = { recording, "diagnostics", "diff" },
+		lualine_y = { "progress" },
+		lualine_z = { "location" },
+	},
+})
+
+vim.api.nvim_create_autocmd({ "RecordingEnter", "RecordingLeave" }, {
+	callback = function()
+		vim.schedule(function()
+			require("lualine").refresh()
+		end)
+	end,
+})
