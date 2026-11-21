@@ -101,3 +101,11 @@ require("incline").setup({
 		return modified .. MiniIcons.get("file", name) .. " " .. name
 	end,
 })
+
+require("snacks").setup({
+	notifier = { enabled = true },
+	indent = { enabled = true },
+	statuscolumn = { enabled = true },
+	words = { enabled = true },
+	scroll = { enabled = false },
+})
