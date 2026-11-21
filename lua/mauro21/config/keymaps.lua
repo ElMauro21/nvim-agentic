@@ -27,6 +27,8 @@ map("n", "sh", "<C-w>h", opts)
 map("n", "sj", "<C-w>j", opts)
 map("n", "sk", "<C-w>k", opts)
 map("n", "sl", "<C-w>l", opts)
+map("n", "<S-h>", "<cmd>bprevious<cr>", opts)
+map("n", "<S-l>", "<cmd>bnext<cr>", opts)
 
 -- Jump list
 map("n", "<C-m>", "<C-i>", opts)
