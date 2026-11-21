@@ -88,3 +88,16 @@ vim.api.nvim_create_autocmd({ "RecordingEnter", "RecordingLeave" }, {
 		end)
 	end,
 })
+
+require("incline").setup({
+	hide = { cursorline = true },
+	render = function(props)
+		local path = vim.api.nvim_buf_get_name(props.buf)
+		if path == "" then
+			return "[No name]"
+		end
+		local name = vim.fs.basename(path)
+		local modified = vim.bo[props.buf].modified and "[+] " or ""
+		return modified .. MiniIcons.get("file", name) .. " " .. name
+	end,
+})

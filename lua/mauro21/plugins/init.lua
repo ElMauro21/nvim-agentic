@@ -3,6 +3,7 @@ vim.pack.add({
 	"https://github.com/neanias/everforest-nvim",
 	"https://github.com/nvim-mini/mini.icons",
 	"https://github.com/nvim-lualine/lualine.nvim",
+	"https://github.com/b0o/incline.nvim",
 })
 require("mauro21.plugins.keymaps")
 require("mauro21.plugins.ui")
