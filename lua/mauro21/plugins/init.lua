@@ -20,9 +20,16 @@ vim.pack.add({
 	"https://github.com/stevearc/oil.nvim",
 	"https://github.com/folke/todo-comments.nvim",
 	"https://github.com/brenoprata10/nvim-highlight-colors",
+	"https://github.com/neovim/nvim-lspconfig",
+	"https://github.com/mason-org/mason.nvim",
+	"https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim",
+	"https://github.com/stevearc/conform.nvim",
+	"https://github.com/mfussenegger/nvim-lint",
 	{ src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
 })
 require("mauro21.plugins.ui")
 require("mauro21.plugins.explorer")
 require("mauro21.plugins.syntax")
+require("mauro21.plugins.lsp")
+require("mauro21.plugins.formatting")
 require("mauro21.plugins.keymaps")
