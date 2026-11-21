@@ -21,3 +21,6 @@ require("everforest").setup({
 })
 
 vim.cmd.colorscheme("everforest")
+
+require("mini.icons").setup()
+MiniIcons.mock_nvim_web_devicons()
