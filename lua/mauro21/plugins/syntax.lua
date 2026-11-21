@@ -47,3 +47,17 @@ vim.api.nvim_create_autocmd("FileType", {
 		end
 	end,
 })
+
+require("todo-comments").setup()
+
+vim.lsp.document_color.enable(false)
+
+require("nvim-highlight-colors").setup({
+	render = "background",
+	enable_hex = true,
+	enable_rgb = true,
+	enable_hsl = true,
+	enable_ansi = true,
+	enable_var_color = true,
+	enable_tailwind = false,
+})
