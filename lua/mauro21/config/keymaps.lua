@@ -8,7 +8,7 @@ map({ "n", "x" }, "<leader>c", '"_c', opts)
 map("x", "<leader>p", '"_dP', opts)
 map("n", "dw", '"_daw', opts)
 
--- Increment and decrement
+-- Increment and ecrement
 map("n", "+", "<C-a>", opts)
 map("n", "-", "<C-x>", opts)
 
