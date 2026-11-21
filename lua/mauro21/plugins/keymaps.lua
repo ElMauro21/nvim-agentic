@@ -80,3 +80,8 @@ end, { desc = "Stage or unstage hunk" })
 map("x", "<leader>gh", function()
 	require("gitsigns").stage_hunk({ vim.fn.line("."), vim.fn.line("v") })
 end, { desc = "Stage or unstage selected lines" })
+
+-- Lazygit
+map("n", "<leader>lg", function()
+	Snacks.lazygit.open({ cwd = Snacks.git.get_root() })
+end, { desc = "Lazygit" })
