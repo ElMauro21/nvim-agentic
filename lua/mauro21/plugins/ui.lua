@@ -27,7 +27,7 @@ MiniIcons.mock_nvim_web_devicons()
 
 Mauro21.tabline.setup()
 
-local root_markers = { ".git", "lua", "package.json", "Makefile", "Cargo.toml", "go.mod", "pyproject.toml" }
+local root_markers = { ".git", "lua", "package.json", "Makefile", "manage.py", "Pipfile", "pyproject.toml" }
 
 local MAX_PATH = 30
 
