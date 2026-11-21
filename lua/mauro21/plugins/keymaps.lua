@@ -55,3 +55,28 @@ end, { desc = "Rename file" })
 map({ "n", "x" }, "<leader>f", function()
 	require("conform").format({ async = true, lsp_format = "fallback" })
 end, { desc = "Format" })
+
+-- Git
+map("n", "<leader>gb", function()
+	require("gitsigns").blame_line({ full = true })
+end, { desc = "Blame line" })
+map("n", "<leader>gB", function()
+	require("gitsigns").blame()
+end, { desc = "Blame buffer" })
+map("n", "<leader>go", function()
+	Mauro21.git.open_blamed_revision()
+end, { desc = "Open file at the last commit touching the line" })
+map("n", "<leader>gs", function()
+	local gitsigns = require("gitsigns")
+	if #gitsigns.get_hunks() == 0 then
+		gitsigns.reset_buffer_index()
+	else
+		gitsigns.stage_buffer()
+	end
+end, { desc = "Stage or unstage buffer" })
+map("n", "<leader>gh", function()
+	require("gitsigns").stage_hunk()
+end, { desc = "Stage or unstage hunk" })
+map("x", "<leader>gh", function()
+	require("gitsigns").stage_hunk({ vim.fn.line("."), vim.fn.line("v") })
+end, { desc = "Stage or unstage selected lines" })
