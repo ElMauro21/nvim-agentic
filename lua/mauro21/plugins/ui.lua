@@ -110,3 +110,23 @@ require("snacks").setup({
 	words = { enabled = true },
 	scroll = { enabled = false },
 })
+
+local diagnostic_icons = Mauro21.icons.diagnostics
+
+vim.diagnostic.config({
+	underline = true,
+	update_in_insert = false,
+	severity_sort = true,
+	virtual_text = {
+		prefix = "⚪️",
+		source = "if_many",
+	},
+	signs = {
+		text = {
+			[vim.diagnostic.severity.ERROR] = diagnostic_icons.error,
+			[vim.diagnostic.severity.WARN] = diagnostic_icons.warn,
+			[vim.diagnostic.severity.INFO] = diagnostic_icons.info,
+			[vim.diagnostic.severity.HINT] = diagnostic_icons.hint,
+		},
+	},
+})
