@@ -85,3 +85,8 @@ end, { desc = "Stage or unstage selected lines" })
 map("n", "<leader>lg", function()
 	Snacks.lazygit.open({ cwd = Snacks.git.get_root() })
 end, { desc = "Lazygit" })
+
+-- Diff view
+map("n", "<leader>dv", "<cmd>CodeDiff<cr>", { desc = "Toggle diff view" })
+map("n", "<leader>dh", "<cmd>CodeDiff history %<cr>", { desc = "File history" })
+map("n", "<leader>dH", "<cmd>CodeDiff history<cr>", { desc = "Repo history" })

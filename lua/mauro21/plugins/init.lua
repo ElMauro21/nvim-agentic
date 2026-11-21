@@ -26,6 +26,8 @@ vim.pack.add({
 	{ src = "https://github.com/saghen/blink.cmp", version = vim.version.range("^1") },
 	"https://github.com/nvim-mini/mini.pairs",
 	"https://github.com/lewis6991/gitsigns.nvim",
+	"https://github.com/MunifTanjim/nui.nvim",
+	"https://github.com/esmuellert/codediff.nvim",
 	"https://github.com/stevearc/conform.nvim",
 	"https://github.com/mfussenegger/nvim-lint",
 	"https://github.com/tpope/vim-dadbod",
