@@ -118,3 +118,14 @@ map("n", "<C-j>", function()
 end, { silent = true, desc = "Next diagnostic" })
 
 map("n", "<leader>cl", "<cmd>checkhealth vim.lsp<cr>", { silent = true, desc = "LSP info" })
+
+-- Copy paths for agents
+map("n", "<leader>yf", function()
+	Mauro21.editor.copy_path(false)
+end, { desc = "Copy relative path with line" })
+map("n", "<leader>yp", function()
+	Mauro21.editor.copy_path(true)
+end, { desc = "Copy absolute path with line" })
+map("x", "<leader>cc", function()
+	Mauro21.editor.copy_selection()
+end, { desc = "Copy selection as code block" })
