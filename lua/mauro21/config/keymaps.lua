@@ -46,9 +46,12 @@ local function explore_if_empty()
 end
 
 map("n", "<leader>bd", function()
-	local ok, err = pcall(vim.cmd.bdelete)
+	local ok, err = pcall(vim.cmd, "confirm bdelete")
 	if not ok then
-		vim.notify(err, vim.log.levels.ERROR)
+		-- Si el usuario canceló (Esc / c), no mostramos error; solo si fue otro fallo real
+		if err and not err:match("Interrupted") then
+			vim.notify(err, vim.log.levels.ERROR)
+		end
 		return
 	end
 	explore_if_empty()

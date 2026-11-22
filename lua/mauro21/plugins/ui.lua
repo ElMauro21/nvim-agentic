@@ -119,7 +119,7 @@ vim.diagnostic.config({
 	update_in_insert = false,
 	severity_sort = true,
 	virtual_text = {
-		prefix = "⚪️",
+		prefix = "▪",
 		source = "if_many",
 	},
 	signs = {

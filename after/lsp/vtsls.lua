@@ -11,6 +11,9 @@ local preferences = {
 	inlayHints = inlay_hints,
 }
 
+local mason_path = vim.env.MASON or (vim.fn.stdpath("data") .. "/mason")
+local vue_plugin_path = mason_path .. "/packages/vue-language-server/node_modules/@vue/language-server"
+
 return {
 	filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact", "vue" },
 	settings = {
@@ -20,14 +23,14 @@ return {
 				maxInlayHintLength = 30,
 				completion = { enableServerSideFuzzyMatch = true },
 			},
-			-- Lets TypeScript work inside <script setup lang="ts"> blocks
 			tsserver = {
 				globalPlugins = {
 					{
 						name = "@vue/typescript-plugin",
-						location = vim.env.MASON .. "/packages/vue-language-server/node_modules/@vue/language-server",
+						location = vue_plugin_path,
 						languages = { "vue" },
 						configNamespace = "typescript",
+						enableForWorkspaceTypeScriptVersions = true,
 					},
 				},
 			},
