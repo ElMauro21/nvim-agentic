@@ -129,3 +129,8 @@ end, { desc = "Copy absolute path with line" })
 map("x", "<leader>cc", function()
 	Mauro21.editor.copy_selection()
 end, { desc = "Copy selection as code block" })
+
+-- oil: refresh directory
+map("n", "<leader>r", function()
+	require("oil.actions").refresh.callback()
+end, { silent = true, desc = "Refresh Oil directory" })

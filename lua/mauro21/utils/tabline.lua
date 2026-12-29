@@ -17,6 +17,11 @@ local function highlights()
 end
 
 local function label(tab)
+	local title = vim.t[tab].leader_title
+	if title then
+		return title
+	end
+
 	local win = vim.api.nvim_tabpage_get_win(tab)
 	local buf = vim.api.nvim_win_get_buf(win)
 	local name = vim.api.nvim_buf_get_name(buf)

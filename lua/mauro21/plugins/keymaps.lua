@@ -86,6 +86,16 @@ map("n", "<leader>lg", function()
 	Snacks.lazygit.open({ cwd = Snacks.git.get_root() })
 end, { desc = "Lazygit" })
 
+-- Agents
+map("n", "<leader>sa", function()
+	local ok, leader = pcall(require, "leader")
+	if not ok then
+		vim.notify("leader is not installed (~/dev/leader)", vim.log.levels.WARN)
+		return
+	end
+	leader.open()
+end, { desc = "Start agents view" })
+
 -- Diff view
 map("n", "<leader>dv", "<cmd>CodeDiff<cr>", { desc = "Toggle diff view" })
 map("n", "<leader>dh", "<cmd>CodeDiff history %<cr>", { desc = "File history" })
